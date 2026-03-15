@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -14,7 +15,7 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: "TK Media | Your Complete Digital Growth Partner",
-  description: "From website to content to campaigns, we handle every layer of your brand’s online presence.",
+  description: "Architecting digital legacies for brands that demand structure and excellence.",
 };
 
 export default function RootLayout({
@@ -25,11 +26,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${inter.variable} ${playfair.variable} font-sans antialiased bg-white text-gray-900`}
+        className={`${inter.variable} ${playfair.variable} bg-[#050505] text-white/90 font-sans selection:bg-gold/30 antialiased`}
       >
-        {children}
+        <SmoothScroll>
+          {children}
+        </SmoothScroll>
       </body>
     </html>
   );
 }
-

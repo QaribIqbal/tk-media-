@@ -1,8 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { Star, Quote } from "lucide-react";
-import { motion } from "framer-motion";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const testimonials = [
   {
@@ -26,24 +32,54 @@ const testimonials = [
 ];
 
 export const Testimonials = () => {
+  const container = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    if (!container.current) return;
+    const q = gsap.utils.selector(container);
+
+    gsap.set(q(".test-header"), { y: 30, opacity: 0 });
+    gsap.set(q(".test-card"), { y: 40, opacity: 0 });
+
+    ScrollTrigger.create({
+      trigger: container.current,
+      start: "top 80%",
+      onEnter: () => {
+        const tl = gsap.timeline();
+        tl.to(q(".test-header"), {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          ease: "power3.out"
+        })
+        .to(q(".test-card"), {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          stagger: 0.2,
+          ease: "power2.out"
+        }, "-=0.5");
+      },
+      once: true
+    });
+  }, { scope: container });
+
   return (
-    <section id="testimonials" className="py-40 px-6 bg-[#050505] relative cursor-default">
+    <section id="testimonials" ref={container} className="py-40 px-6 bg-[#050505] relative cursor-default overflow-hidden">
+      <div className="absolute top-0 right-[-10%] w-[30%] h-[30%] bg-gold/5 blur-[100px] rounded-full pointer-events-none" />
+      
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="text-center mb-32 space-y-6">
-          <span className="text-[10px] uppercase tracking-[0.4em] text-gold font-bold">Client Voices</span>
-          <h2 className="text-5xl md:text-7xl font-serif">Endorsed <span className="luxury-gradient-text">Excellence.</span></h2>
+        <div className="test-header text-center mb-32 space-y-6">
+          <span className="text-xs uppercase tracking-[0.4em] text-gold font-bold">Client Voices</span>
+          <h2 className="text-5xl md:text-7xl font-serif text-white">Endorsed <span className="luxury-gradient-text">Excellence.</span></h2>
           <div className="w-20 h-[1px] bg-gold mx-auto opacity-50" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {testimonials.map((t, i) => (
-            <motion.div 
+            <div 
               key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative p-16 bg-white/[0.02] rounded-[3rem] border border-white/10 hover:border-gold/30 hover:bg-white/[0.04] transition-all duration-700 flex flex-col justify-between group"
+              className="test-card relative p-16 bg-white/[0.02] rounded-[3rem] border border-white/10 hover:border-gold/30 hover:bg-white/[0.04] transition-all duration-700 flex flex-col justify-between group"
             >
               <div className="absolute top-10 right-10 text-gold opacity-5 group-hover:opacity-10 transition-opacity duration-700">
                 <Quote size={80} fill="currentColor" stroke="none" />
@@ -52,14 +88,7 @@ export const Testimonials = () => {
               <div className="space-y-8 relative z-10">
                 <div className="flex gap-2">
                   {[...Array(t.rating)].map((_, idx) => (
-                    <motion.div
-                      key={idx}
-                      initial={{ opacity: 0, scale: 0 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.5 + (idx * 0.1) }}
-                    >
-                      <Star size={14} className="text-gold fill-gold" strokeWidth={0} />
-                    </motion.div>
+                    <Star key={idx} size={14} className="text-gold fill-gold" strokeWidth={0} />
                   ))}
                 </div>
                 <p className="text-white/70 italic leading-relaxed text-2xl font-serif tracking-tight pr-4">
@@ -69,9 +98,9 @@ export const Testimonials = () => {
 
               <div className="mt-12 pt-8 border-t border-white/5 relative z-10">
                 <p className="font-bold text-lg tracking-tight uppercase luxury-gradient-text text-white">{t.author}</p>
-                <p className="text-[10px] text-white/30 font-bold uppercase tracking-[0.3em] font-serif italic font-bold uppercase">{t.brand}</p>
+                <p className="text-xs text-white/30 font-bold uppercase tracking-[0.3em] font-serif italic"> {t.brand}</p>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

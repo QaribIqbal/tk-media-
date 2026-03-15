@@ -1,23 +1,48 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export const WhoWeAre = () => {
+  const container = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: container.current,
+        start: "top 70%",
+      }
+    });
+
+    tl.from(".who-img", {
+      x: -50,
+      opacity: 0,
+      duration: 1.5,
+      ease: "power4.out"
+    })
+    .from(".who-content > *", {
+      x: 50,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.2,
+      ease: "power3.out"
+    }, "-=1");
+  }, { scope: container });
+
   return (
-    <section id="who-we-are" className="py-40 px-6 bg-[#050505] relative overflow-hidden">
+    <section id="who-we-are" ref={container} className="py-40 px-6 bg-[#050505] relative overflow-hidden">
       {/* Background Decor */}
       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_0%_0%,rgba(212,175,55,0.05),transparent_50%)]" />
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-center relative z-10">
-        <motion.div 
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="order-2 lg:order-1 relative"
-        >
+        <div className="who-img order-2 lg:order-1 relative">
           <div className="relative rounded-[3rem] overflow-hidden aspect-[4/5] shadow-3xl border border-white/10 group">
             <Image 
               src="/assets/methai.png" 
@@ -28,30 +53,18 @@ export const WhoWeAre = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/60 to-transparent" />
           </div>
           
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="absolute -bottom-10 -right-10 bg-gold p-12 rounded-[2rem] hidden md:block border border-white/20 shadow-2xl gold-glow"
-          >
+          <div className="absolute -bottom-10 -right-10 bg-gold p-12 rounded-[2rem] hidden md:block border border-white/20 shadow-2xl gold-glow">
             <p className="text-white text-5xl font-serif font-bold tracking-tight">Strategy</p>
-            <p className="text-white/80 text-[10px] tracking-[0.4em] uppercase font-bold mt-2">Driven Growth</p>
-          </motion.div>
+            <p className="text-white/80 text-xs tracking-[0.4em] uppercase font-bold mt-2">Driven Growth</p>
+          </div>
 
           {/* Decorative floating line */}
           <div className="absolute -top-10 -left-10 w-40 h-40 border-t border-l border-gold/40 rounded-tl-[3rem] -z-10" />
-        </motion.div>
+        </div>
 
-        <motion.div 
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="order-1 lg:order-2 space-y-12"
-        >
+        <div className="who-content order-1 lg:order-2 space-y-12">
           <div className="space-y-6">
-            <span className="text-[10px] uppercase tracking-[0.4em] text-gold font-bold">The Vision</span>
+            <span className="text-xs uppercase tracking-[0.4em] text-gold font-bold">The Vision</span>
             <h2 className="text-5xl md:text-7xl font-serif text-white leading-[1.1] tracking-tight">
               Bringing Structure to <br /><span className="luxury-gradient-text">Digital Growth.</span>
             </h2>
@@ -75,14 +88,14 @@ export const WhoWeAre = () => {
           </div>
 
           <div className="relative p-12 bg-white/[0.03] rounded-[2.5rem] border border-white/10 backdrop-blur-3xl group hover:bg-white/[0.05] transition-all duration-700">
-            <div className="absolute top-0 left-12 -translate-y-1/2 bg-[#050505] border border-white/10 px-8 py-1 rounded-full text-gold text-[10px] uppercase tracking-[0.3em] font-bold">
+            <div className="absolute top-0 left-12 -translate-y-1/2 bg-[#050505] border border-white/10 px-8 py-1 rounded-full text-gold text-xs uppercase tracking-[0.3em] font-bold">
               Our Legacy
             </div>
             <p className="text-white/80 italic font-serif text-xl leading-relaxed">
               "We built TK Media after seeing the chaos of fragmented services. Our goal is simple: architectural clarity, consistent prestige, and exponential scale."
             </p>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

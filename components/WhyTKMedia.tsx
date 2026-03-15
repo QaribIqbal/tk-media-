@@ -1,8 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { CheckCircle2 } from "lucide-react";
-import { motion } from "framer-motion";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const differentiators = [
   {
@@ -28,16 +34,48 @@ const differentiators = [
 ];
 
 export const WhyTKMedia = () => {
+  const container = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    if (!container.current) return;
+    const q = gsap.utils.selector(container);
+
+    gsap.set(q(".why-title"), { y: 30, opacity: 0 });
+    gsap.set(q(".why-item"), { x: 30, opacity: 0 });
+
+    ScrollTrigger.create({
+      trigger: container.current,
+      start: "top 70%",
+      onEnter: () => {
+        const tl = gsap.timeline();
+        tl.to(q(".why-title"), {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          ease: "power3.out"
+        })
+        .to(q(".why-item"), {
+          x: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "power2.out"
+        }, "-=0.5");
+      },
+      once: true
+    });
+  }, { scope: container });
+
   return (
-    <section id="why-us" className="py-40 px-6 bg-white/[0.01] overflow-hidden relative">
+    <section id="why-us" ref={container} className="py-40 px-6 bg-white/[0.01] overflow-hidden relative">
        {/* Ambient glow */}
       <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[30%] h-[60%] bg-gold/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
-          <div className="space-y-12 lg:sticky lg:top-40">
+          <div className="why-title space-y-12 lg:sticky lg:top-40">
             <div className="space-y-6">
-              <span className="text-[10px] uppercase tracking-[0.4em] text-gold font-bold">The Difference</span>
+              <span className="text-xs uppercase tracking-[0.4em] text-gold font-bold">The Difference</span>
               <h2 className="text-5xl md:text-7xl font-serif text-white leading-[1.1] tracking-tight">
                 Beyond Conventional <br /><span className="luxury-gradient-text">Agencies.</span>
               </h2>
@@ -52,13 +90,9 @@ export const WhyTKMedia = () => {
 
           <div className="space-y-6">
             {differentiators.map((item, i) => (
-              <motion.div 
+              <div 
                 key={item.title}
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="group flex gap-8 p-10 bg-white/[0.02] rounded-[2.5rem] border border-white/5 hover:border-gold/30 hover:bg-white/[0.04] transition-all duration-700"
+                className="why-item group flex gap-8 p-10 bg-white/[0.02] rounded-[2.5rem] border border-white/5 hover:border-gold/30 hover:bg-white/[0.04] transition-all duration-700"
               >
                 <div className="shrink-0 pt-1">
                   <div className="w-10 h-10 rounded-full border border-gold/20 flex items-center justify-center group-hover:bg-gold group-hover:text-black transition-all">
@@ -69,7 +103,7 @@ export const WhyTKMedia = () => {
                   <h4 className="text-xl font-serif tracking-tight text-white group-hover:text-gold transition-colors">{item.title}</h4>
                   <p className="text-white/40 leading-relaxed font-light">{item.description}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
