@@ -1,70 +1,102 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050505;
-  --foreground: #ffffff;
-  --gold: #D4AF37;
-  --gold-light: #F4E1A6;
-  --gold-dark: #A67C00;
-  --rich-blue: #004080;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --accent-gold: #C9A84C;
+  --accent-gold-light: #e3c47a;
+  --accent-gold-dark: #9e7c2e;
+  --accent-blue: #1A56DB;
+  --accent-blue-hover: #1446b8;
+  --surface: #ffffff;
+  --surface-2: #fafafa;
+  --border-subtle: #e8e2d6;
 }
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
-  
-  --color-gold: var(--gold);
-  --color-gold-light: var(--gold-light);
-  --color-gold-dark: var(--gold-dark);
-  --color-rich-blue: var(--rich-blue);
-  --color-rich-blue-hover: #005bb7;
+
+  --color-gold: var(--accent-gold);
+  --color-gold-light: var(--accent-gold-light);
+  --color-gold-dark: var(--accent-gold-dark);
+  --color-cta-blue: var(--accent-blue);
+  --color-cta-blue-hover: var(--accent-blue-hover);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
 }
 
 @layer base {
   body {
-    @apply bg-[#050505] text-white/90 font-sans selection:bg-gold/30;
+    @apply bg-white text-[#0a0a0a] font-sans selection:bg-gold/20 overflow-x-hidden;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif text-white tracking-tight;
+    @apply font-serif text-[#0a0a0a] tracking-tight;
   }
 }
 
-.luxury-gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-br from-white via-white to-gold/50;
+/* Utility classes */
+.gold-gradient-text {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #C9A84C 0%, #e3c47a 50%, #9e7c2e 100%);
 }
 
-.gold-shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(212, 175, 55, 0.1),
-    transparent
-  );
-  background-size: 200% 100%;
-  animation: shimmer 3s infinite linear;
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
 }
 
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+.gold-line-left {
+  height: 1px;
+  background: linear-gradient(90deg, #C9A84C, transparent);
 }
 
 .glass-card {
-  @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] shadow-[0_8px_32px_0_rgba(0,0,0,0.8)];
+  @apply bg-white/80 backdrop-blur-xl border border-[#e8e2d6] shadow-[0_4px_24px_0_rgba(0,0,0,0.04)] transition-all duration-500 hover:shadow-[0_8px_40px_0_rgba(0,0,0,0.08)];
 }
 
-.gold-glow {
-  @apply shadow-[0_0_20px_-5px_rgba(212,175,55,0.3)];
+.btn-cta-blue {
+  background: #1A56DB;
+  color: #ffffff;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-cta-blue:hover {
+  background: #1446b8;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(26, 86, 219, 0.25);
+}
+
+.gold-border-card {
+  border: 1px solid #e8e2d6;
+  border-top: 2px solid #C9A84C;
 }
 
 .subtle-divider {
-  @apply h-[1px] w-full bg-gradient-to-r from-transparent via-gold/20 to-transparent;
+  @apply h-[1px] w-full;
+  background: linear-gradient(90deg, transparent, #C9A84C 30%, #C9A84C 70%, transparent);
+  opacity: 0.2;
 }
 
 .premium-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(212, 175, 55, 0.2) transparent;
+  scrollbar-color: rgba(201, 168, 76, 0.2) transparent;
 }
 
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.animate-fade-in {
+  animation: fadeIn 0.8s ease both;
+}
 

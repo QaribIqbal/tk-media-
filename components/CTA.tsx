@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef } from "react";
-import { Button } from "./ui/Button";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -22,49 +21,81 @@ export const CTA = () => {
     });
 
     tl.from(".cta-content > *", {
-      y: 40,
+      y: 20,
       opacity: 0,
-      duration: 1,
-      stagger: 0.2,
-      ease: "power3.out"
+      duration: 0.8,
+      stagger: 0.1,
+      ease: "power2.out"
     });
   }, { scope: container });
 
   return (
-    <section id="contact" ref={container} className="py-48 px-6 relative overflow-hidden bg-[#050505]">
-      {/* Background Decor */}
-      <div className="absolute inset-0 bg-gold/5 opacity-50" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.1),transparent_70%)]" />
-      
-      <div className="cta-content max-w-5xl mx-auto text-center space-y-16 relative z-10">
-        <div className="space-y-8">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold/40 bg-gold/10 backdrop-blur-md">
-            <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
-            <span className="text-xs uppercase tracking-[0.4em] font-bold text-white/90">Invitation Only</span>
+    <section id="contact" ref={container} className="py-40 px-6 relative overflow-hidden bg-white">
+      {/* Gold top accent rule */}
+      <div className="absolute top-0 left-0 right-0 subtle-divider" />
+
+      {/* Very subtle warm gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#fafafa] to-white pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] bg-[radial-gradient(ellipse_at_center,rgba(201,168,76,0.04),transparent_65%)] pointer-events-none" />
+
+      <div className="cta-content max-w-5xl mx-auto text-center space-y-14 relative z-10">
+        <div className="space-y-7">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#C9A84C]/20 bg-[#C9A84C]/5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C9A84C]" />
+            <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-[#9e7c2e]">Limited Availability</span>
           </div>
-          
-          <h2 className="text-6xl md:text-8xl font-serif text-white tracking-tighter leading-tight">
-            Curate Your Brand’s <br /><span className="luxury-gradient-text">Next Chapter.</span>
+
+          {/* Headline */}
+          <h2 className="text-5xl md:text-7xl font-serif text-[#0a0a0a] tracking-tight leading-tight">
+            Ready to Grow Your<br />
+            <span className="text-[#C9A84C]">Brand Online?</span>
           </h2>
-          
-          <p className="text-xl md:text-2xl text-white/40 font-serif italic font-bold uppercase tracking-widest leading-relaxed max-w-2xl mx-auto">
-            We are currently accepting invitations for only <span className="text-gold">5 new collaborations</span> this quarter.
+
+          {/* Value reminder */}
+          <p className="text-lg md:text-xl text-[#6b6b6b] font-light leading-relaxed max-w-2xl mx-auto">
+            From website to content to campaigns — we handle every layer of your brand's online presence. Let's build it together.
           </p>
         </div>
 
+        {/* Gold divider */}
+        <div className="gold-line w-24 mx-auto opacity-40" />
+
+        {/* CTAs */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-10">
-          <Button size="lg" variant="secondary" className="px-16 py-6 text-xl gold-glow tracking-wide">
-            Begin Consultation
-          </Button>
-          <a 
-            href="https://wa.me/92XXXXXXXXX" 
-            className="text-white/40 font-bold tracking-[0.3em] uppercase text-xs hover:text-gold transition-all flex items-center gap-3 group"
+          {/* Primary — Blue */}
+          <a
+            href="https://calendly.com"
+            id="cta-primary-book-call"
+            className="btn-cta-blue inline-flex items-center gap-2 px-12 py-5 rounded-full text-lg font-bold tracking-wide shadow-lg hover:shadow-2xl transition-all"
           >
-            Connect via WhatsApp
-            <span className="w-8 h-[1px] bg-white/10 group-hover:w-16 group-hover:bg-gold transition-all" />
+            Book a Free Strategy Call
           </a>
+
+          <div className="flex items-center gap-8">
+            {/* Secondary — Email */}
+            <a
+              href="mailto:hello@tkmedia.com"
+              id="cta-email"
+              className="text-[#6b6b6b] font-bold tracking-[0.2em] uppercase text-xs hover:text-[#C9A84C] transition-all flex items-center gap-3 group"
+            >
+              Email Us
+              <span className="w-6 h-[1px] bg-[#e8e2d6] group-hover:w-10 group-hover:bg-[#C9A84C] transition-all duration-300" />
+            </a>
+
+            {/* Secondary — WhatsApp */}
+            <a
+              href="https://wa.me/92XXXXXXXXX"
+              id="cta-whatsapp"
+              className="text-[#6b6b6b] font-bold tracking-[0.2em] uppercase text-xs hover:text-[#C9A84C] transition-all flex items-center gap-3 group"
+            >
+              WhatsApp
+              <span className="w-6 h-[1px] bg-[#e8e2d6] group-hover:w-10 group-hover:bg-[#C9A84C] transition-all duration-300" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
   );
 };
+

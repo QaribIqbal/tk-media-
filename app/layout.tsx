@@ -29,8 +29,7 @@ export default function RootLayout({
         className={`${inter.variable} ${playfair.variable} bg-[#050505] text-white/90 font-sans selection:bg-gold/30 antialiased`}
       >
         <SmoothScroll>
-          {children}
-        </SmoothScroll>
+          {children} </SmoothScroll>
       </body>
     </html>
   );

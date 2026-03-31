@@ -23,9 +23,9 @@ export const Results = () => {
     if (!container.current) return;
     const q = gsap.utils.selector(container);
 
-    gsap.set(q(".results-header"), { y: 30, opacity: 0 });
+    gsap.set(q(".results-header"), { y: 20, opacity: 0 });
     gsap.set(q(".prog-bar"), { width: 0 });
-    gsap.set(q(".stat-card"), { scale: 0.9, opacity: 0 });
+    gsap.set(q(".stat-card"), { y: 20, opacity: 0 });
 
     ScrollTrigger.create({
       trigger: container.current,
@@ -35,41 +35,41 @@ export const Results = () => {
         tl.to(q(".results-header"), {
           y: 0,
           opacity: 1,
-          duration: 1,
-          ease: "power3.out"
+          duration: 0.8,
+          ease: "power2.out"
         })
         .to(q(".prog-bar"), {
           width: (i, target: any) => target.dataset.width,
-          duration: 1.5,
-          stagger: 0.2,
-          ease: "power2.inOut"
-        }, "-=0.5")
-        .to(q(".stat-card"), {
-          scale: 1,
-          opacity: 1,
-          duration: 0.8,
+          duration: 1.2,
           stagger: 0.15,
-          ease: "back.out(1.7)"
-        }, "-=1");
+          ease: "power2.inOut"
+        }, "-=0.4")
+        .to(q(".stat-card"), {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: "power2.out"
+        }, "-=0.8");
       },
       once: true
     });
   }, { scope: container });
 
   return (
-    <section id="results" ref={container} className="py-40 px-6 bg-black relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.03),transparent_70%)]" />
+    <section id="results" ref={container} className="py-40 px-6 bg-white relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(26,86,219,0.02),transparent_70%)]" />
       
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-24">
           <div className="lg:w-1/2 space-y-12">
             <div className="results-header space-y-6">
-              <span className="text-xs uppercase tracking-[0.4em] text-gold font-bold">Metrics</span>
-              <h2 className="text-5xl md:text-7xl font-serif leading-[1.1] tracking-tight text-white">
-                Concrete Growth, <br /><span className="luxury-gradient-text">Architected.</span>
+              <span className="text-[10px] uppercase tracking-[0.4em] text-[#C9A84C] font-bold">Metrics</span>
+              <h2 className="text-5xl md:text-7xl font-serif leading-[1.1] tracking-tight text-[#0a0a0a]">
+                Concrete Growth, <br /><span className="text-[#C9A84C]">Architected.</span>
               </h2>
-              <p className="text-xl text-white/40 font-serif italic font-bold uppercase tracking-widest leading-relaxed max-w-lg">
-                We believe in evidence over promises. Every brand in our network scales with measurable prestige.
+              <p className="text-lg text-[#6b6b6b] font-light leading-relaxed max-w-lg">
+                We believe in evidence over promises. Every brand in our network scales with measurable prestige and exponential reach.
               </p>
             </div>
 
@@ -81,12 +81,12 @@ export const Results = () => {
               ].map((bar, i) => (
                 <div key={bar.label} className="space-y-4">
                   <div className="flex justify-between items-end">
-                    <span className="text-xs uppercase tracking-[0.2em] font-bold text-white/30">{bar.label}</span>
-                    <span className="text-gold font-serif italic text-lg">{bar.value}%</span>
+                    <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#9b9b9b]">{bar.label}</span>
+                    <span className="text-[#0a0a0a] font-serif italic text-lg">{bar.value}%</span>
                   </div>
-                  <div className="h-[2px] w-full bg-white/5 rounded-full overflow-hidden">
+                  <div className="h-[1px] w-full bg-[#e8e2d6] rounded-full overflow-hidden">
                     <div 
-                      className="prog-bar h-full bg-gradient-to-r from-gold/40 to-gold" 
+                      className="prog-bar h-full bg-[#C9A84C]" 
                       data-width={`${bar.value}%`}
                       style={{ width: "0%" }}
                     />
@@ -101,14 +101,14 @@ export const Results = () => {
               <div 
                 key={stat.label}
                 className={cn(
-                  "stat-card group p-12 rounded-[3rem] bg-white/[0.02] border border-white/10 hover:border-gold/30 hover:bg-white/[0.04] transition-all duration-700 flex flex-col items-center justify-center gap-4 text-center aspect-square",
+                  "stat-card group p-12 rounded-[2.5rem] bg-white border border-[#e8e2d6] hover:border-[#1A56DB]/30 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 flex flex-col items-center justify-center gap-4 text-center aspect-square",
                   i === 1 ? "md:translate-y-12" : ""
                 )}
               >
-                <div className="text-5xl font-serif font-bold luxury-gradient-text text-white group-hover:scale-110 transition-transform duration-700">{stat.value}</div>
+                <div className="text-5xl font-serif font-bold text-[#1A56DB] group-hover:scale-110 transition-transform duration-500">{stat.value}</div>
                 <div className="text-center space-y-1">
-                  <p className="text-xs uppercase tracking-[0.2em] font-bold text-white/80">{stat.label}</p>
-                  <p className="text-[10px] uppercase tracking-[0.1em] text-white/20 font-bold">{stat.sub}</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#0a0a0a]">{stat.label}</p>
+                  <p className="text-[9px] uppercase tracking-[0.1em] text-[#9b9b9b] font-bold">{stat.sub}</p>
                 </div>
               </div>
             ))}
@@ -118,3 +118,4 @@ export const Results = () => {
     </section>
   );
 };
+

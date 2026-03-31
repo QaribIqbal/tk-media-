@@ -13,100 +13,97 @@ if (typeof window !== "undefined") {
 export const Footer = () => {
   const container = useRef<HTMLDivElement>(null);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   useGSAP(() => {
-    gsap.from(".footer-item", {
-      y: 20,
-      opacity: 0,
-      duration: 1,
-      stagger: 0.1,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: container.current,
-        start: "top 90%",
-      }
+    if (!container.current) return;
+    const q = gsap.utils.selector(container);
+
+    gsap.set(q(".footer-content > *"), { y: 20, opacity: 0 });
+
+    ScrollTrigger.create({
+      trigger: container.current,
+      start: "top 95%",
+      onEnter: () => {
+        gsap.to(q(".footer-content > *"), {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: "power2.out"
+        });
+      },
+      once: true
     });
   }, { scope: container });
 
   return (
-    <footer ref={container} className="pt-40 pb-20 px-6 bg-[#050505] border-t border-white/5 relative overflow-hidden">
-      {/* Decorative Gradient */}
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-gold/5 to-transparent pointer-events-none" />
+    <footer ref={container} className="bg-white border-t border-[#e8e2d6]/50 py-24 px-6 relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-[30%] h-full bg-[radial-gradient(circle_at_top_right,rgba(201,168,76,0.02),transparent_70%)] pointer-events-none" />
       
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-20">
-          <div className="md:col-span-5 space-y-12 footer-item">
-            <div className="space-y-6">
-              <h3 className="text-4xl font-serif tracking-tight text-white">TK Media<span className="text-gold">.</span></h3>
-              <p className="text-white/40 leading-relaxed font-serif italic text-lg max-w-sm">
-                Architecting digital legacies for brands that demand structure and excellence.
-              </p>
+      <div className="max-w-7xl mx-auto footer-content grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-8 items-start relative z-10">
+        <div className="md:col-span-4 space-y-8">
+          <div className="flex items-center gap-3 group cursor-pointer">
+            <div className="w-10 h-10 bg-[#C9A84C] rounded-xl flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
+              <span className="font-serif font-bold text-xl">TK</span>
             </div>
-            
-            <div className="flex gap-8">
-              {[Instagram, Linkedin, Twitter, Mail].map((Icon, i) => (
-                <a 
-                  key={i} 
-                  href="#" 
-                  className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/30 hover:border-gold hover:text-gold transition-all duration-500"
-                >
-                  <Icon size={18} />
-                </a>
-              ))}
-            </div>
+            <span className="text-2xl font-serif font-bold tracking-tight text-[#0a0a0a]">Media</span>
           </div>
-
-          <div className="md:col-span-7 grid grid-cols-2 lg:grid-cols-3 gap-12">
-            <div className="space-y-8 footer-item">
-              <p className="text-xs uppercase tracking-[0.4em] text-gold font-bold">Solutions</p>
-              <ul className="space-y-4">
-                {["Website Architecture", "Visual Identity", "Growth Map", "Paid Performance"].map(item => (
-                  <li key={item}>
-                    <a href="#" className="text-white/40 hover:text-white transition-colors text-sm font-bold uppercase tracking-widest">{item}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="space-y-8 footer-item">
-              <p className="text-xs uppercase tracking-[0.4em] text-gold font-bold">Foundation</p>
-              <ul className="space-y-4">
-                {["Our Story", "Portfolio", "Case Studies", "Contact"].map(item => (
-                  <li key={item}>
-                    <a href="#" className="text-white/40 hover:text-white transition-colors text-sm font-bold uppercase tracking-widest">{item}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="space-y-8 hidden lg:block footer-item">
-              <p className="text-xs uppercase tracking-[0.4em] text-gold font-bold">Legal</p>
-              <ul className="space-y-4">
-                {["Privacy Policy", "Terms of Service", "Imprint"].map(item => (
-                  <li key={item}>
-                    <a href="#" className="text-white/40 hover:text-white transition-colors text-sm font-bold uppercase tracking-widest">{item}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <p className="text-[#6b6b6b] leading-relaxed font-light text-sm max-w-sm">
+            Architecting digital legacies for brands that refuse to be ignored. From custom strategy to high-frequency content.
+          </p>
+          <div className="flex gap-5">
+            {[Instagram, Twitter, Linkedin].map((Icon, i) => (
+              <a key={i} href="#" className="w-10 h-10 rounded-full border border-[#e8e2d6] flex items-center justify-center text-[#9b9b9b] hover:text-[#C9A84C] hover:border-[#C9A84C] hover:bg-[#C9A84C]/5 transition-all">
+                <Icon size={18} />
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="mt-40 pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8 footer-item">
-          <p className="text-white/20 text-xs uppercase tracking-[0.4em] font-bold">
-            &copy; {new Date().getFullYear()} TK Media Agency. All Rights Reserved.
-          </p>
-          
-          <button 
-            onClick={scrollToTop}
-            className="group flex items-center gap-4 text-white/40 hover:text-gold transition-colors text-xs uppercase tracking-[0.4em] font-bold"
-          >
-            Back to Top
-            <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-gold transition-colors">
-              <ArrowUp size={16} />
-            </div>
-          </button>
+        <div className="md:col-span-2 space-y-6">
+          <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold text-[#0a0a0a]">Navigation</h4>
+          <ul className="space-y-4">
+            {["Services", "Portfolio", "Process", "Pricing"].map(link => (
+              <li key={link}>
+                <a href={`#${link.toLowerCase()}`} className="text-sm text-[#6b6b6b] hover:text-[#C9A84C] transition-colors">{link}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-2 space-y-6">
+           <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold text-[#0a0a0a]">Company</h4>
+           <ul className="space-y-4">
+            {["About Us", "Case Studies", "Our Vision", "Contact"].map(link => (
+              <li key={link}>
+                <a href="#" className="text-sm text-[#6b6b6b] hover:text-[#C9A84C] transition-colors">{link}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-4 space-y-8">
+          <div className="space-y-4">
+            <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold text-[#0a0a0a]">Weekly Insights</h4>
+            <p className="text-xs text-[#6b6b6b] leading-relaxed">Join 500+ founders receiving our growth strategies.</p>
+          </div>
+          <div className="relative group">
+            <input 
+              type="email" 
+              placeholder="Your email address" 
+              className="w-full bg-gray-50 border border-[#e8e2d6] rounded-full py-4 px-6 text-sm focus:outline-none focus:border-[#C9A84C] transition-all placeholder:text-[#9b9b9b]"
+            />
+            <button className="absolute right-2 top-2 bottom-2 px-6 bg-[#0a0a0a] text-white rounded-full text-[10px] uppercase font-bold tracking-widest hover:bg-[#C9A84C] transition-all">
+              Join
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto mt-24 pt-12 border-t border-[#e8e2d6]/50 flex flex-col md:flex-row justify-between items-center gap-6 relative z-10 footer-content">
+        <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#9b9b9b]">© {new Date().getFullYear()} TK Media. All rights reserved.</p>
+        <div className="flex gap-8 text-[10px] uppercase tracking-[0.2em] font-bold text-[#9b9b9b]">
+          <a href="#" className="hover:text-[#0a0a0a] transition-colors">Privacy</a>
+          <a href="#" className="hover:text-[#0a0a0a] transition-colors">Terms</a>
         </div>
       </div>
     </footer>
