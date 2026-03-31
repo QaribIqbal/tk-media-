@@ -20,46 +20,67 @@ if (typeof window !== "undefined") {
 
 const services = [
   {
-    title: "Website Architecture",
+    title: "Website Design & Development",
     description: "Highly structured, strategic web platforms built for high-value conversions.",
     icon: Globe,
     href: "#website-pricing",
     pills: ["Next.js", "Luxury Design", "SEO Ready"]
   },
   {
-    title: "Visual Identity",
+    title: "Brand Identity & Logo Design",
     description: "Architecting a unique digital signature that resonates with premium markets.",
     icon: Palette,
     href: "#branding-pricing",
     pills: ["Logo", "Color Guide", "Typography"]
   },
   {
-    title: "Digital Curation",
+    title: "Social Media Management",
     description: "Concierge social media handling for brands that demand consistency and prestige.",
     icon: Video,
     href: "#social-media-pricing",
     pills: ["Daily Posts", "Premium Reels", "Scaling"]
   },
   {
-    title: "Performance Ads",
-    description: "High-impact tactical campaigns designed to scale your brand’s market reach.",
-    icon: TrendingUp,
-    href: "#ads-pricing",
-    pills: ["Facebook", "Instagram", "ROI Focus"]
-  },
-  {
-    title: "Brand Refresh",
+    title: "Brand Refresh & Transformation",
     description: "Modular transformations for existing digital presences needing architectural alignment.",
     icon: Layers,
     href: "#refresh-pricing",
     pills: ["Profiles", "Feeds", "Identity"]
   },
   {
-    title: "Growth Strategy",
+    title: "Product Shoots / Edits",
+    description: "High-quality visual content batching designed for premium e-commerce and luxury brands.",
+    icon: Video,
+    href: "#shoots-pricing",
+    pills: ["Hi-Res", "Styling", "Editing"]
+  },
+  {
+    title: "Content Creation",
+    description: "Multi-format content batching including posts, reels, and story visuals.",
+    icon: Video,
+    href: "#portfolio",
+    pills: ["Posts", "Reels", "Scripts"]
+  },
+  {
+    title: "Content Strategy Design",
     description: "Three-month growth maps curated specifically for your unique market position.",
     icon: Settings,
-    href: "#strategy-pricing",
+    href: "#refresh-pricing",
     pills: ["Roadmaps", "Audit", "Tactics"]
+  },
+  {
+    title: "Marketing & Growth Strategy",
+    description: "End-to-end strategic planning to ensure your growth is structured and sustainable.",
+    icon: TrendingUp,
+    href: "#who-we-are",
+    pills: ["Funnels", "Retention", "ROI"]
+  },
+  {
+    title: "Paid Ads & Campaigns",
+    description: "High-impact tactical campaigns designed to scale your brand’s market reach.",
+    icon: TrendingUp,
+    href: "#ads-pricing",
+    pills: ["Targeted", "Testing", "Scaling"]
   }
 ];
 

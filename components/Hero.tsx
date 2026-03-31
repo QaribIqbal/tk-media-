@@ -70,7 +70,7 @@ export const Hero = () => {
 
           {/* Value statement */}
           <p className="hero-line text-lg text-[#6b6b6b] font-light leading-relaxed max-w-xl">
-            From website to content to campaigns, we handle every layer of your brand's online presence.
+            From website to content to campaigns, we handle every layer of your brand’s online presence.
           </p>
 
           {/* CTAs */}
@@ -85,22 +85,22 @@ export const Hero = () => {
             </a>
 
             {/* Secondary CTAs */}
-            <div className="flex gap-2 items-center">
+            <div className="flex gap-6 items-center">
               <a
                 href="mailto:hello@tkmedia.com"
                 id="hero-email-cta"
-                className="text-[#6b6b6b] hover:text-[#C9A84C] transition-colors text-sm font-bold uppercase tracking-[0.2em] flex items-center gap-2 group"
+                className="text-[#6b6b6b] hover:text-[#C9A84C] transition-colors text-[10px] font-bold uppercase tracking-[0.2em] flex items-center gap-2 group"
               >
                 Email
-                <span className="w-6 h-[1px] bg-[#e8e2d6] group-hover:bg-[#C9A84C] group-hover:w-10 transition-all" />
+                <span className="w-4 h-[1px] bg-[#e8e2d6] group-hover:bg-[#C9A84C] transition-all" />
               </a>
               <a
                 href="https://wa.me/92XXXXXXXXX"
                 id="hero-whatsapp-cta"
-                className="text-[#6b6b6b] hover:text-[#C9A84C] transition-colors text-sm font-bold uppercase tracking-[0.2em] flex items-center gap-2 group"
+                className="text-[#6b6b6b] hover:text-[#C9A84C] transition-colors text-[10px] font-bold uppercase tracking-[0.2em] flex items-center gap-2 group"
               >
                 WhatsApp
-                <span className="w-6 h-[1px] bg-[#e8e2d6] group-hover:bg-[#C9A84C] group-hover:w-10 transition-all" />
+                <span className="w-4 h-[1px] bg-[#e8e2d6] group-hover:bg-[#C9A84C] transition-all" />
               </a>
             </div>
           </div>

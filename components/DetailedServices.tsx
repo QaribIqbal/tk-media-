@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import Image from "next/image";
+
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import gsap from "gsap";
@@ -81,56 +81,7 @@ const PricingCard = ({
   </div>
 );
 
-const designManagementImages = [
-  "/assets/Design and Management/Dark Aesthetic Photo Grid Collage Social Media Feed Color Swatches Instagram Post.png",
-  "/assets/Design and Management/crown meals.png",
-  "/assets/Design and Management/insta post for American Global school.png",
-  "/assets/Design and Management/insta post for turkish.png",
-  "/assets/Design and Management/mdh 2.png",
-  "/assets/Design and Management/mdh masaly 1.png",
-  "/assets/Design and Management/methai.png",
-  "/assets/Design and Management/nail.png",
-  "/assets/Design and Management/shawls.png"
-];
-
-const brandingImages = [
-  "/assets/Branding/ChatGPT Image Dec 13, 2025, 07_53_59 PM (1).png",
-  "/assets/Branding/ChatGPT Image Dec 19, 2025, 11_22_45 PM.png",
-  "/assets/Branding/ChatGPT Image Dec 19, 2025, 11_23_02 PM.png",
-  "/assets/Branding/ChatGPT Image Dec 19, 2025, 11_23_18 PM.png",
-  "/assets/Branding/WhatsApp Image 2025-12-13 at 19.20.09_d0d61cce.jpg.jpeg"
-];
-
-const brandRefreshImages = [
-  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_5os1oj5os1oj5os1 (1).png",
-  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_7iqafm7iqafm7iqa (1).png",
-  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_8u69j88u69j88u69 (1).png",
-  "/assets/Brand_refresh and Social_media_transformation/WhatsApp Image 2025-12-22 at 9.07.28 PM.jpeg",
-  "/assets/Brand_refresh and Social_media_transformation/WhatsApp Image 2025-12-13 at 19.20.10_6d2ff5fd.jpg.jpeg"
-];
-
-const ImageCarousel = ({ images, title, subtitle }: { images: string[], title: string, subtitle: string }) => (
-  <div className="w-full mt-24">
-    <div className="flex flex-col mb-8">
-      <div className="w-12 h-[2px] bg-[#C9A84C] mb-4" />
-      <h5 className="text-2xl font-serif text-[#0a0a0a] tracking-tight">{title}</h5>
-      <p className="text-sm text-[#6b6b6b] font-light mt-2">{subtitle}</p>
-    </div>
-    <div className="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory scrollbar-hide bg-gradient-to-r from-transparent via-transparent to-white/0" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-      {images.map((src, idx) => (
-        <div key={idx} className="shrink-0 w-[80vw] md:w-[400px] h-[300px] relative rounded-3xl overflow-hidden shadow-lg snap-center group bg-gray-50 border border-[#e8e2d6]">
-          <Image 
-            src={src} 
-            alt="Showcase item" 
-            fill 
-            sizes="(max-width: 768px) 80vw, 400px"
-            className="object-cover group-hover:scale-105 transition-transform duration-700 hover:opacity-90"
-          />
-        </div>
-      ))}
-    </div>
-  </div>
-);
+// Image carousels have been moved to the designated Portfolio component for professional aesthetics.
 
 export const DetailedServices = () => {
   const container = useRef<HTMLDivElement>(null);
@@ -182,7 +133,7 @@ export const DetailedServices = () => {
   }, { scope: container });
 
   return (
-    <div ref={container} className="bg-white">
+    <div id="pricing" ref={container} className="bg-white">
       {/* 1. Website Architecture */}
       <section id="website-pricing" className="pricing-section py-32 px-6 border-b border-[#e8e2d6]/50">
         <div className="max-w-7xl mx-auto">
@@ -210,7 +161,6 @@ export const DetailedServices = () => {
               features={["Advanced structure", "Branding alignment", "Strategy consultation", "Optimization support"]}
             />
           </div>
-          <ImageCarousel images={designManagementImages} title="Platform Showcase" subtitle="Recent architecture & design transformations." />
         </div>
       </section>
 
@@ -244,7 +194,6 @@ export const DetailedServices = () => {
               <a href="#contact" className="btn-cta-blue px-12 py-5 rounded-full text-base font-bold uppercase tracking-wider inline-flex">Secure Your Identity</a>
             </div>
           </div>
-          <ImageCarousel images={brandingImages} title="Identity Showcase" subtitle="Curated brand aesthetics and visual systems." />
         </div>
       </section>
 
@@ -275,11 +224,6 @@ export const DetailedServices = () => {
               features={["Full content management", "Daily posts & daily reels", "Ads included", "Priority response"]}
             />
           </div>
-          <ImageCarousel 
-            images={brandRefreshImages.slice(0, 3)} 
-            title="Engagement Showcase" 
-            subtitle="High-frequency social curation and daily digital handling." 
-          />
         </div>
       </section>
 
@@ -323,24 +267,48 @@ export const DetailedServices = () => {
               </div>
             </div>
           </div>
-          
-          <ImageCarousel 
-            images={brandRefreshImages.slice(2, 5)} 
-            title="Transformation Showcase" 
-            subtitle="Before & after architectural alignment for established profiles." 
-          />
         </div>
       </section>
 
-      {/* 5. Shoots & Ads */}
-      <section id="shoots-pricing" className="pricing-section py-32 px-6 border-t border-[#e8e2d6]/50">
+      {/* 5. Content Creation (project based) */}
+      <section id="content-creation-pricing" className="pricing-section py-32 px-6 bg-white border-b border-[#e8e2d6]/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="pricing-header text-center mb-24 space-y-6">
+            <span className="text-[10px] uppercase tracking-[0.4em] text-[#C9A84C] font-bold">Project Based</span>
+            <h3 className="text-5xl md:text-6xl font-serif leading-tight text-[#0a0a0a]">Content Creation</h3>
+            <div className="w-20 h-[1px] bg-[#C9A84C] mx-auto opacity-30" />
+          </div>
+          <div className="pricing-grid grid grid-cols-1 md:grid-cols-3 gap-10">
+            <PricingCard
+              title="Static Post Design"
+              price="$50"
+              features={["Set of 10 designs", "Branded graphics", "Captions included", "Visual consistency"]}
+            />
+            <PricingCard
+              title="Reel Production"
+              price="$100"
+              highlight
+              label="Engagement Booster"
+              features={["Set of 4 reels", "Script ideas", "Professional editing", "Captions & Trending audio"]}
+            />
+            <PricingCard
+              title="Complete Content Batch"
+              price="$200"
+              features={["Mixed posts + reels", "Story visuals", "Complete feed layout", "Content direction"]}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Shoots & Ads */}
+      <section id="shoots-pricing" className="pricing-section py-32 px-6 border-b border-[#e8e2d6]/50">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pricing-grid">
             <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
-                { title: "Basic Shoot", price: "$90", desc: "Retouching. 25 images.", highlight: false },
-                { title: "Standard", price: "$150", desc: "Photography + Edits. 25 images.", highlight: true },
-                { title: "Premium", price: "$300", desc: "Photo + Video + Edits.", highlight: false },
+                { title: "Basic Shoot", price: "$90", desc: "High-quality retouching & styling edits (25 images)", highlight: false },
+                { title: "Standard", price: "$150", desc: "Product photography + edits (25 images)", highlight: true },
+                { title: "Premium", price: "$300", desc: "Product photography (25) + videos + edits", highlight: false },
               ].map((item, idx) => (
                 <div key={idx} className={cn(
                   "pricing-card p-10 rounded-[2.5rem] border flex flex-col justify-between gap-10 group transition-all duration-500",
@@ -352,25 +320,31 @@ export const DetailedServices = () => {
                     <p className={cn("text-[10px] uppercase tracking-widest font-bold", item.highlight ? "text-white/60" : "text-[#C9A84C]")}>{item.title}</p>
                     <p className="text-4xl font-bold tracking-tighter uppercase">{item.price}</p>
                   </div>
-                  <p className={cn("text-[10px] font-bold uppercase tracking-widest", item.highlight ? "text-white/70" : "text-[#6b6b6b]")}>{item.desc}</p>
+                  <p className={cn("text-[10px] font-bold uppercase tracking-widest leading-relaxed", item.highlight ? "text-white/70" : "text-[#6b6b6b]")}>{item.desc}</p>
                 </div>
               ))}
             </div>
 
             <div id="ads-pricing" className="pricing-card lg:col-span-4 bg-[#C9A84C]/5 p-12 rounded-[2.5rem] border border-[#C9A84C]/10 flex flex-col justify-between gap-10 hover:bg-white hover:shadow-xl transition-all duration-500 group">
               <div className="space-y-5">
-                <span className="text-[10px] uppercase tracking-widest text-[#9e7c2e] font-bold">Scaling</span>
-                <h4 className="text-3xl font-serif text-[#0a0a0a]">Paid Performance</h4>
-                <p className="text-[10px] text-[#6b6b6b] leading-relaxed font-bold uppercase tracking-widest">Targeted Scale & Testing</p>
+                <span className="text-[10px] uppercase tracking-widest text-[#9e7c2e] font-bold">Paid Ads</span>
+                <h4 className="text-3xl font-serif text-[#0a0a0a]">Performance Scaling</h4>
+                <p className="text-[10px] text-[#6b6b6b] leading-relaxed font-bold uppercase tracking-widest">Targeting + creatives + scale</p>
               </div>
               <div className="space-y-4">
                 <div className="flex justify-between items-center bg-white p-6 rounded-2xl border border-[#e8e2d6] group-hover:border-[#C9A84C]/20 shadow-sm">
-                  <span className="text-[10px] uppercase tracking-widest font-bold text-[#9b9b9b]">Setup</span>
-                  <span className="text-xl font-bold tracking-tighter text-[#0a0a0a]">from $70</span>
+                  <div className="flex flex-col">
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-[#9b9b9b]">Ads Setup</span>
+                    <span className="text-[8px] text-[#6b6b6b]">Creative + Targeting</span>
+                  </div>
+                  <span className="text-xl font-bold tracking-tighter text-[#0a0a0a]">$70</span>
                 </div>
                 <div className="flex justify-between items-center bg-white p-6 rounded-2xl border border-[#1A56DB]/20 shadow-sm">
-                  <span className="text-[10px] uppercase tracking-widest font-bold text-[#1A56DB]">Full Funnel</span>
-                  <span className="text-xl font-bold tracking-tighter text-[#1A56DB]">from $400</span>
+                  <div className="flex flex-col">
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-[#1A56DB]">Full Funnel</span>
+                    <span className="text-[8px] text-[#6b6b6b]">Strategy + Scaling + Testing</span>
+                  </div>
+                  <span className="text-xl font-bold tracking-tighter text-[#1A56DB]">$400</span>
                 </div>
               </div>
             </div>

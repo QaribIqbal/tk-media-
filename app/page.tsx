@@ -12,7 +12,7 @@ import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="relative bg-[#050505] min-h-screen">
+    <main className="relative bg-white min-h-screen">
       <Navbar />
       <Hero />
       <WhoWeAre />

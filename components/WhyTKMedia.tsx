@@ -12,24 +12,24 @@ if (typeof window !== "undefined") {
 
 const differentiators = [
   {
-    title: "Architectural Strategy",
-    description: "Every campaign is built on a custom tactical foundation designed for longevity."
+    title: "End-to-End Handling",
+    description: "From architecture to daily posting, we handle every layer of your digital presence so you can focus on yours."
   },
   {
-    title: "Curated Onboarding",
-    description: "A high-touch, concierge experience designed to eliminate the complexity of growth."
+    title: "Beginner-Friendly Onboarding",
+    description: "A high-touch, concierge experience designed to eliminate the complexity of digital growth for newcomers."
   },
   {
-    title: "Bespoke Execution",
-    description: "We refuse generic templates. Your brand deserves a unique digital signature."
+    title: "Custom Strategies (No Templates)",
+    description: "We refuse generic templates. Every brand deserves a unique, strategy-driven digital signature."
   },
   {
-    title: "Exclusive Capacity",
-    description: "We strictly limit our client network to ensure every brand receives boutique attention."
+    title: "Limited Client Slots",
+    description: "We strictly limit our network to ensure every brand receives our full focus and strategic energy."
   },
   {
-    title: "Result-Oriented Legacy",
-    description: "Our focus is not just reach, but the establishment of a powerful market reputation."
+    title: "Boutique Attention",
+    description: "Deep, elite partnership and direct access to our core strategic team for every single client."
   }
 ];
 

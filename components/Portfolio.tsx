@@ -10,35 +10,48 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const projects = [
-  {
-    title: "Well Heard.",
-    description: "Architecting a high-conversion digital presence for a specialty medical clinic.",
-    image: "/assets/nail.png",
-    industry: "Healthcare",
-    results: "+140% Lead Generation Efficiency",
-    before: "Fragmented design",
-    after: "Unified architectural experience",
-    pills: ["Next.js", "Brand Curation", "Lead Optimization"]
-  },
-  {
-    title: "Turkish Hub.",
-    description: "Curated social media storytelling and high-frequency content roadmap.",
-    image: "/assets/insta post for turkish.png",
-    industry: "Agency",
-    results: "Daily 20k+ Organic Impressions",
-    focus: "Visual Storytelling",
-    pills: ["Digital Curation", "Content Roadmap", "Ad Strategy"]
-  },
-  {
-    title: "Jewelluxe.",
-    description: "Elevating a jewelry brand through bespoke visual identity and performance ads.",
-    image: "/assets/jewelluxe.png",
-    industry: "Luxury Retail",
-    results: "$4.2 ROAS on Initial Campaign",
-    focus: "Prestige Positioning",
-    pills: ["Visual Identity", "Performance Ads", "Scaling"]
-  }
+const designManagementImages = [
+  "/assets/Design and Management/Dark Aesthetic Photo Grid Collage Social Media Feed Color Swatches Instagram Post.png",
+  "/assets/Design and Management/crown meals.png",
+  "/assets/Design and Management/insta post for American Global school.png",
+  "/assets/Design and Management/insta post for turkish.png",
+  "/assets/Design and Management/mdh 2.png",
+  "/assets/Design and Management/mdh masaly 1.png",
+  "/assets/Design and Management/methai.png",
+  "/assets/Design and Management/nail.png",
+  "/assets/Design and Management/shawls.png",
+];
+
+const brandingImages = [
+  "/assets/Branding/ChatGPT Image Dec 13, 2025, 07_53_59 PM (1).png",
+  "/assets/Branding/ChatGPT Image Dec 19, 2025, 11_22_45 PM.png",
+  "/assets/Branding/ChatGPT Image Dec 19, 2025, 11_23_02 PM.png",
+  "/assets/Branding/ChatGPT Image Dec 19, 2025, 11_23_18 PM.png",
+  "/assets/Branding/Gemini_Generated_Image_5os1oj5os1oj5os1 (1).png",
+  "/assets/Branding/Gemini_Generated_Image_7iqafm7iqafm7iqa (1).png",
+  "/assets/Branding/Gemini_Generated_Image_8u69j88u69j88u69 (1).png",
+  "/assets/Branding/Gemini_Generated_Image_ahed6mahed6mahed (1).png",
+  "/assets/Branding/Gemini_Generated_Image_la6s6pla6s6pla6s (1).png",
+  "/assets/Branding/Gemini_Generated_Image_lmrredlmrredlmrr (1).png",
+  "/assets/Branding/Gemini_Generated_Image_tt0b2tt0b2tt0b2t (1).png",
+];
+
+const brandRefreshImages = [
+  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_15xkga15xkga15xk (1).png",
+  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_39rq2e39rq2e39rq(1) kkk.png",
+  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_3tftzj3tftzj3tft (1).png",
+  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_5os1oj5os1oj5os1 (1).png",
+  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_7iqafm7iqafm7iqa (1).png",
+  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_8u69j88u69j88u69 (1).png",
+  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_ahed6mahed6mahed (1).png",
+  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_j9quhcj9quhcj9qu (1).png",
+  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_l5fmj7l5fmj7l5fm (1).png",
+  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_la6s6pla6s6pla6s (1).png",
+  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_lmrredlmrredlmrr (1).png",
+  "/assets/Brand_refresh and Social_media_transformation/Gemini_Generated_Image_prlj7oprlj7oprlj (1).png",
+  "/assets/Brand_refresh and Social_media_transformation/WhatsApp Image 2025-12-13 at 19.20.09_8c44a27f.jpg.jpeg",
+  "/assets/Brand_refresh and Social_media_transformation/WhatsApp Image 2025-12-13 at 19.20.09_d0d61cce.jpg.jpeg",
+  "/assets/Brand_refresh and Social_media_transformation/WhatsApp Image 2025-12-22 at 9.04.43 PM.jpeg",
 ];
 
 export const Portfolio = () => {
@@ -49,7 +62,7 @@ export const Portfolio = () => {
     const q = gsap.utils.selector(container);
 
     gsap.set(q(".portfolio-header"), { y: 30, opacity: 0 });
-    gsap.set(q(".project-card"), { y: 40, opacity: 0 });
+    gsap.set(q(".portfolio-item"), { y: 40, opacity: 0 });
 
     ScrollTrigger.create({
       trigger: container.current,
@@ -69,7 +82,7 @@ export const Portfolio = () => {
       trigger: q(".portfolio-grid"),
       start: "top 85%",
       onEnter: () => {
-        gsap.to(q(".project-card"), {
+        gsap.to(q(".portfolio-item"), {
           y: 0,
           opacity: 1,
           duration: 0.8,
@@ -85,78 +98,213 @@ export const Portfolio = () => {
     <section id="portfolio" ref={container} className="py-40 px-6 bg-white relative overflow-hidden">
       {/* Subtle divider */}
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#e8e2d6] to-transparent opacity-40" />
-      
+
       <div className="max-w-7xl mx-auto">
         <div className="portfolio-header flex flex-col md:flex-row md:items-end justify-between mb-32 gap-8">
           <div className="space-y-6 max-w-2xl">
-            <span className="text-[10px] uppercase tracking-[0.4em] text-[#C9A84C] font-bold">Showcase</span>
+            <span className="text-[10px] uppercase tracking-[0.4em] text-[#C9A84C] font-bold">Portfolio</span>
             <h2 className="text-5xl md:text-7xl font-serif text-[#0a0a0a] leading-tight">
-              Brand Architecture & <br />
-              <span className="text-[#C9A84C]">Transformations.</span>
+              Work <br />
+              <span className="text-[#C9A84C]">Showcase.</span>
             </h2>
-            <p className="text-lg text-[#6b6b6b] font-serif italic tracking-wide">A gallery of digital legacies.</p>
+            <p className="text-lg text-[#6b6b6b] font-serif italic tracking-wide">Strategic transformations & brand architecture.</p>
           </div>
           <div className="w-20 h-[1px] bg-[#C9A84C] opacity-30 hidden md:block" />
         </div>
 
-        <div className="portfolio-grid grid grid-cols-1 gap-48">
-          {projects.map((project, i) => (
-            <div 
-              key={project.title}
-              className="project-card grid grid-cols-1 lg:grid-cols-12 gap-20 items-center group"
-            >
-              <div className={i % 2 === 0 ? "lg:col-span-7" : "lg:col-span-7 lg:order-2"}>
-                <div className="relative aspect-[16/10] rounded-[2.5rem] overflow-hidden border border-[#e8e2d6] shadow-[0_20px_60px_rgba(0,0,0,0.06)] bg-gray-50">
-                  <Image 
-                    src={project.image} 
-                    alt={project.title} 
-                    fill 
-                    className="object-cover scale-100 group-hover:scale-105 transition-transform duration-[4s] ease-out"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-60" />
-                  
-                  {/* Floating industry badge */}
-                  <div className="absolute top-8 right-8 bg-white/90 backdrop-blur-md border border-[#e8e2d6]/50 px-5 py-2 rounded-full shadow-lg">
-                    <p className="text-[9px] uppercase tracking-[0.3em] text-[#9e7c2e] font-bold">{project.industry}</p>
+        <div className="portfolio-grid grid grid-cols-1 gap-40">
+          {/* Social Media Design Samples Gallery */}
+          <div className="portfolio-item space-y-12">
+            <div className="space-y-4">
+              <span className="text-[10px] uppercase font-bold text-[#C9A84C] tracking-[0.3em]">Samples Gallery</span>
+              <h3 className="text-4xl font-serif text-[#0a0a0a]">Social Media Design & Management</h3>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {designManagementImages.map((img, idx) => (
+                <div key={idx} className="relative aspect-square rounded-[2rem] overflow-hidden border border-[#e8e2d6] group">
+                  <Image src={img} alt={`Sample ${idx}`} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Branding Samples Gallery */}
+          <div className="portfolio-item space-y-12">
+            <div className="space-y-4">
+              <span className="text-[10px] uppercase font-bold text-[#C9A84C] tracking-[0.3em]">Visual Identity</span>
+              <h3 className="text-4xl font-serif text-[#0a0a0a]">Branding & Logo Samples</h3>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+              {brandingImages.map((img, idx) => (
+                <div key={idx} className="relative aspect-square rounded-[2rem] overflow-hidden border border-[#e8e2d6] group">
+                  <Image src={img} alt={`Branding ${idx}`} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Brand Refresh Samples Gallery */}
+          <div className="portfolio-item space-y-12">
+            <div className="space-y-4">
+              <span className="text-[10px] uppercase font-bold text-[#C9A84C] tracking-[0.3em]">Transformations</span>
+              <h3 className="text-4xl font-serif text-[#0a0a0a]">Brand Refresh Gallery</h3>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+              {brandRefreshImages.map((img, idx) => (
+                <div key={idx} className="relative aspect-square rounded-[2rem] overflow-hidden border border-[#e8e2d6] group">
+                  <Image src={img} alt={`Refresh ${idx}`} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Well Heard - Strategy Case Study */}
+          <div className="portfolio-item grid grid-cols-1 lg:grid-cols-12 gap-16 items-start pt-20 border-t border-[#e8e2d6]/50">
+            <div className="lg:col-span-5 space-y-12">
+              <div className="space-y-6 border-l-4 border-[#C9A84C] pl-8">
+                <span className="text-[10px] uppercase font-bold text-[#C9A84C] tracking-[0.3em]">Case Study: Well Heard</span>
+                <h3 className="text-4xl md:text-5xl font-serif text-[#0a0a0a]">Creative Strategy</h3>
+                <p className="text-lg text-[#6b6b6b] leading-relaxed">
+                  Building trust and emotional clarity for a specialized mental health platform.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-8">
+                <div className="space-y-4">
+                  <p className="text-[10px] uppercase font-bold text-[#0a0a0a] tracking-[0.2em] border-b border-[#e8e2d6] pb-2">Target Audience</p>
+                  <ul className="text-sm text-[#6b6b6b] leading-snug space-y-2">
+                    <li>Young adults (18–35) dealing with stress & anxiety</li>
+                    <li>Seeking mental clarity & self-growth</li>
+                  </ul>
+                </div>
+                <div className="space-y-4">
+                  <p className="text-[10px] uppercase font-bold text-[#0a0a0a] tracking-[0.2em] border-b border-[#e8e2d6] pb-2">Brand Tone</p>
+                  <div className="flex flex-wrap gap-2">
+                    {["Calm", "Supportive", "Reassuring"].map(t => (
+                      <span key={t} className="text-[9px] uppercase tracking-widest bg-gray-50 px-2 py-1 border border-gray-100 rounded">{t}</span>
+                    ))}
                   </div>
                 </div>
               </div>
 
-              <div className={i % 2 === 0 ? "lg:col-span-5 space-y-10" : "lg:col-span-5 lg:order-1 space-y-10"}>
-                <div className="space-y-6">
-                  <h3 className="text-4xl md:text-5xl font-serif text-[#0a0a0a] tracking-tight">{project.title}</h3>
-                  <p className="text-lg text-[#6b6b6b] font-light leading-relaxed">{project.description}</p>
-                </div>
-
-                <div className="space-y-8">
-                   {project.before ? (
-                    <div className="space-y-3">
-                      <p className="text-[10px] uppercase font-bold text-[#C9A84C] tracking-[0.2em]">The Transformation</p>
-                      <p className="text-[#0a0a0a] text-xl font-serif italic leading-relaxed">"{project.after}"</p>
+              <div className="p-8 bg-gray-50 rounded-[2rem] border border-[#e8e2d6] space-y-6">
+                <p className="text-[10px] uppercase font-bold text-[#C9A84C] tracking-[0.2em]">Visual Strategy</p>
+                <div className="grid grid-cols-2 gap-4">
+                  {["Soft colors", "Clean layouts", "Minimal text", "Gentle typography"].map(v => (
+                    <div key={v} className="flex items-center gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-[#C9A84C]" />
+                      <span className="text-sm text-[#4a4a4a]">{v}</span>
                     </div>
-                  ) : (
-                    <div className="space-y-3">
-                      <p className="text-[10px] uppercase font-bold text-[#C9A84C] tracking-[0.2em]">The Mission</p>
-                      <p className="text-[#0a0a0a] text-xl font-serif italic leading-relaxed">"{project.focus}"</p>
-                    </div>
-                  )}
-                  
-                  <div className="pt-8 border-t border-[#e8e2d6] space-y-3">
-                    <p className="text-[10px] uppercase font-bold text-[#1A56DB] tracking-[0.2em]">Impact Metric</p>
-                    <p className="text-[#0a0a0a] font-medium text-xl leading-relaxed">{project.results}</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-2.5 pt-4">
-                  {project.pills.map(pill => (
-                    <span key={pill} className="px-5 py-2 bg-gray-50 text-[#9b9b9b] text-[9px] font-bold uppercase tracking-[0.15em] rounded-full border border-gray-100 hover:border-[#C9A84C]/30 hover:text-[#0a0a0a] transition-all cursor-default">
-                      {pill}
-                    </span>
                   ))}
                 </div>
               </div>
             </div>
-          ))}
+
+            <div className="lg:col-span-7 relative h-full">
+              <div className="relative aspect-square md:aspect-video rounded-[3rem] overflow-hidden border border-[#e8e2d6] shadow-xl group bg-gray-50">
+                <Image
+                  src="/assets/nail.png"
+                  alt="Well Heard Strategy"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-[4s]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                <div className="absolute bottom-10 left-10 text-white space-y-2">
+                  <p className="text-[10px] uppercase font-bold tracking-[0.4em]">Content pillars</p>
+                  <p className="text-2xl font-serif italic">Education, Relatability & Validation</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Personal Brands Section */}
+          <div className="portfolio-item bg-gray-50 rounded-[4rem] p-12 md:p-20 border border-[#e8e2d6] relative overflow-hidden text-center space-y-12">
+            {/* Same as before */}
+            <div className="absolute -top-20 -right-20 w-80 h-80 bg-[#C9A84C]/5 blur-[100px] rounded-full" />
+            <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-[#1A56DB]/5 blur-[100px] rounded-full" />
+
+            <div className="space-y-6 max-w-3xl mx-auto relative z-10 text-center flex flex-col items-center">
+              <span className="text-[10px] uppercase font-bold text-[#C9A84C] tracking-[0.4em]">Service Focus</span>
+              <h3 className="text-5xl md:text-6xl font-serif text-[#0a0a0a]">Personal Branding</h3>
+              <p className="text-xl text-[#6b6b6b] leading-relaxed italic font-serif">"Designed with Intention."</p>
+              <p className="text-lg text-[#4a4a4a] max-w-2xl font-light">
+                Personal branding is not about looking perfect online; it’s about being clear, consistent, and intentional. We shape brands that reflect who you are and how you want to grow.
+              </p>
+              <div className="w-12 h-[1px] bg-[#C9A84C] mt-8 opacity-40 mx-auto" />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+              {[
+                { title: "Personality", desc: "Defining brand voice" },
+                { title: "Consistency", desc: "Visual alignment" },
+                { title: "Positioning", desc: "Content direction" },
+                { title: "Values", desc: "Authentic presence" }
+              ].map(item => (
+                <div key={item.title} className="bg-white/80 backdrop-blur-sm p-8 rounded-3xl border border-white shadow-sm flex flex-col gap-2 group hover:bg-white transition-all">
+                  <span className="text-[10px] uppercase font-bold text-[#C9A84C] tracking-[0.2em]">{item.title}</span>
+                  <p className="text-sm text-[#4a4a4a] font-light">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Transformations: Jewlluxe & Spice Bazar */}
+          <div className="portfolio-item grid grid-cols-1 md:grid-cols-2 gap-12">
+            {/* Jewlluxe */}
+            <div className="group space-y-8 p-10 rounded-[3rem] border border-[#e8e2d6] hover:border-[#C9A84C]/30 transition-all bg-white hover:shadow-2xl">
+              <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden border border-[#e8e2d6]">
+                <Image src="/assets/jewelluxe.png" alt="Jewlluxe" fill className="object-cover group-hover:scale-105 transition-all duration-700" />
+                <div className="absolute top-6 left-6 bg-white/90 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest text-black shadow-sm">Brand Refresh</div>
+              </div>
+              <div className="space-y-6">
+                <h4 className="text-3xl font-serif">Jewlluxe</h4>
+                <div className="space-y-4">
+                  <div className="flex gap-4">
+                    <span className="text-[10px] font-bold text-[#C9A84C] uppercase shrink-0 pt-1">Before:</span>
+                    <p className="text-xs text-[#6b6b6b] leading-relaxed">Lacked consistency and product focus. Didn’t reflect luxury feel.</p>
+                  </div>
+                  <div className="flex gap-4">
+                    <span className="text-[10px] font-bold text-[#1A56DB] uppercase shrink-0 pt-1">After:</span>
+                    <p className="text-xs text-[#0a0a0a] leading-relaxed">Soft, elegant direction. Redesigned visuals & standardized layouts.</p>
+                  </div>
+                </div>
+                <div className="pt-6 border-t border-[#e8e2d6] flex justify-between items-center">
+                  <div className="flex flex-col">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#9b9b9b]">Results</span>
+                    <span className="text-lg font-serif italic text-[#1A56DB]">14K+ Organic Views</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Spice Bazar */}
+            <div className="group space-y-8 p-10 rounded-[3rem] border border-[#e8e2d6] hover:border-[#1A56DB]/30 transition-all bg-white hover:shadow-2xl">
+              {/* Product shoots / Spice Bazar */}
+              <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden border border-[#e8e2d6]">
+                <Image src="/assets/Design and Management/mdh masaly 1.png" alt="Spice Bazar" fill className="object-cover group-hover:scale-105 transition-all duration-700" />
+                <div className="absolute top-6 left-6 bg-white/90 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest text-black shadow-sm">Social Transformation</div>
+              </div>
+              <div className="space-y-6">
+                <h4 className="text-3xl font-serif">Spice Bazar</h4>
+                <div className="space-y-4">
+                  <div className="flex gap-4">
+                    <span className="text-[10px] font-bold text-[#C9A84C] uppercase shrink-0 pt-1">The Problem:</span>
+                    <p className="text-xs text-[#6b6b6b] leading-relaxed">Mixed lighting, uneven layouts, no festive identity or storytelling.</p>
+                  </div>
+                  <div className="flex gap-4">
+                    <span className="text-[10px] font-bold text-[#1A56DB] uppercase shrink-0 pt-1">The Fix:</span>
+                    <p className="text-xs text-[#0a0a0a] leading-relaxed">Festive aesthetic, cinematic lighting, and conversion-focused layouts.</p>
+                  </div>
+                </div>
+                <div className="pt-6 border-t border-[#e8e2d6] flex justify-between items-center">
+                  <div className="flex flex-col">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#9b9b9b]">Approach</span>
+                    <span className="text-lg font-serif italic text-[#C9A84C]">Cultural Storytelling</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -11,9 +11,9 @@ if (typeof window !== "undefined") {
 }
 
 const stats = [
-  { label: "Client ROI", value: "3.5X", sub: "Average Return" },
-  { label: "Content Reach", value: "12M+", sub: "Monthly Organic" },
-  { label: "Retention", value: "98%", sub: "Quarterly Rate" },
+  { label: "Reach Growth", value: "85k+", sub: "New Monthly Eyes" },
+  { label: "Engagement", value: "320%", sub: "Avg. Improvement" },
+  { label: "Conversion", value: "24%", sub: "Lead Efficiency" },
 ];
 
 export const Results = () => {
@@ -64,25 +64,25 @@ export const Results = () => {
         <div className="flex flex-col lg:flex-row items-center gap-24">
           <div className="lg:w-1/2 space-y-12">
             <div className="results-header space-y-6">
-              <span className="text-[10px] uppercase tracking-[0.4em] text-[#C9A84C] font-bold">Metrics</span>
+              <span className="text-[10px] uppercase tracking-[0.4em] text-[#C9A84C] font-bold">Results & Growth</span>
               <h2 className="text-5xl md:text-7xl font-serif leading-[1.1] tracking-tight text-[#0a0a0a]">
-                Concrete Growth, <br /><span className="text-[#C9A84C]">Architected.</span>
+                Performance, <br /><span className="text-[#C9A84C]">Guaranteed.</span>
               </h2>
               <p className="text-lg text-[#6b6b6b] font-light leading-relaxed max-w-lg">
-                We believe in evidence over promises. Every brand in our network scales with measurable prestige and exponential reach.
+                Accounts handled by TK Media have seen consistent improvements in reach, engagement, and overall performance within 30–60 days.
               </p>
             </div>
 
             <div className="space-y-10">
               {[
-                { label: "Market Authority", value: 92 },
-                { label: "Organic Volume", value: 85 },
-                { label: "Conversion Flow", value: 78 }
+                { label: "Organic Reach Growth", value: 94 },
+                { label: "Profile Visits Increase", value: 88 },
+                { label: "Content Engagement Flow", value: 82 }
               ].map((bar, i) => (
                 <div key={bar.label} className="space-y-4">
                   <div className="flex justify-between items-end">
                     <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#9b9b9b]">{bar.label}</span>
-                    <span className="text-[#0a0a0a] font-serif italic text-lg">{bar.value}%</span>
+                    <span className="text-[#0a0a0a] font-serif italic text-lg">+{bar.value}%</span>
                   </div>
                   <div className="h-[1px] w-full bg-[#e8e2d6] rounded-full overflow-hidden">
                     <div 

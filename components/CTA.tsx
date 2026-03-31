@@ -43,18 +43,18 @@ export const CTA = () => {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#C9A84C]/20 bg-[#C9A84C]/5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C9A84C]" />
-            <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-[#9e7c2e]">Limited Availability</span>
+            <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-[#9e7c2e]">Limited Intake</span>
           </div>
 
           {/* Headline */}
           <h2 className="text-5xl md:text-7xl font-serif text-[#0a0a0a] tracking-tight leading-tight">
-            Ready to Grow Your<br />
-            <span className="text-[#C9A84C]">Brand Online?</span>
+            Currently Accepting<br />
+            <span className="text-[#C9A84C]">5 New Clients Only.</span>
           </h2>
 
           {/* Value reminder */}
           <p className="text-lg md:text-xl text-[#6b6b6b] font-light leading-relaxed max-w-2xl mx-auto">
-            From website to content to campaigns — we handle every layer of your brand's online presence. Let's build it together.
+            We work with a limited number of clients to ensure quality and boutique attention to every detail of your brand's online presence.
           </p>
         </div>
 

@@ -12,21 +12,27 @@ if (typeof window !== "undefined") {
 
 const testimonials = [
   {
-    quote: "Working with TK Media felt effortless. They transformed our fragmented digital present into a structured legacy within months.",
-    author: "Elena Rossi",
-    brand: "Luxury Atelier",
+    quote: "Everything felt structured and stress-free.",
+    author: "Strategy Client",
+    brand: "Health & Wellness",
     rating: 5,
   },
   {
-    quote: "Finally, an agency that understands the architecture of a brand, not just the surface visuals. Our organic growth surpassed all expectations.",
-    author: "Julian Vance",
-    brand: "Vance & Co",
+    quote: "They handled everything from design to posting.",
+    author: "Monthly Retainer",
+    brand: "Luxury Retail",
     rating: 5,
   },
   {
-    quote: "A rare combination of strategic intellect and high-end artistic execution. TK Media is now our permanent growth partner.",
-    author: "Sarah Chen",
-    brand: "Horizon Wellness",
+    quote: "The brand transformation was beyond expectations within 30 days.",
+    author: "Growth Partner",
+    brand: "Personal Brand",
+    rating: 5,
+  },
+  {
+    quote: "Truly a boutique experience with top-tier results every time.",
+    author: "Founder",
+    brand: "Grocery Chain",
     rating: 5,
   },
 ];
@@ -78,7 +84,7 @@ export const Testimonials = () => {
           <div className="w-20 h-[1px] bg-[#C9A84C] mx-auto opacity-30" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {testimonials.map((t, i) => (
             <div 
               key={i}

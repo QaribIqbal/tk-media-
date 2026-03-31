@@ -74,27 +74,27 @@ export const WhoWeAre = () => {
 
           <div className="space-y-8 text-[#4a4a4a] leading-relaxed text-lg font-serif italic max-w-xl">
             <p className="line-clamp-none">
-              TK Media was birthed from a singular vision: to curate digital legacies that refuse to be ignored.
+              TK Media was created with one simple vision: to bring structure to digital growth.
             </p>
           </div>
 
           <div className="space-y-8 text-[#6b6b6b] leading-relaxed text-base font-light max-w-xl">
             <p>
-              Too many brands falter because their design, logic, and marketing are disconnected. 
-              We architect unified digital presences that bring design and strategy into one elite orbit.
+              Too many brands struggle because their design, content, and marketing are disconnected. 
+              We built TK Media to bring everything together under one strategy-driven team.
             </p>
             <p>
-              From custom-built web platforms to high-frequency content campaigns, 
-              we partner with brands ready to scale with absolute clarity and prestige.
+              From brand identity to full-scale digital handling, we partner with businesses that 
+              are ready to grow with clarity and confidence.
             </p>
           </div>
 
           <div className="relative p-10 bg-gray-50 rounded-[2.5rem] border border-[#e8e2d6] group hover:bg-white hover:shadow-[0_15px_40px_rgba(0,0,0,0.03)] transition-all duration-500">
             <div className="absolute top-0 left-10 -translate-y-1/2 bg-white border border-[#e8e2d6] px-6 py-1 rounded-full text-[#9e7c2e] text-[10px] uppercase tracking-[0.3em] font-bold">
-              Our Legacy
+              Our Story
             </div>
             <p className="text-[#0a0a0a] italic font-serif text-lg leading-relaxed">
-              "We built TK Media after seeing the chaos of fragmented services. Our goal is simple: architectural clarity, consistent prestige, and exponential scale."
+              "We started TK Media after seeing how overwhelming digital growth feels for beginners and how fragmented most services are. Our goal is simple: clarity, consistency, and growth."
             </p>
           </div>
         </div>

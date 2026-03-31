@@ -59,23 +59,12 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="md:col-span-2 space-y-6">
+        <div className="md:col-span-4 space-y-6">
           <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold text-[#0a0a0a]">Navigation</h4>
           <ul className="space-y-4">
-            {["Services", "Portfolio", "Process", "Pricing"].map(link => (
+            {["Services", "Portfolio", "Who We Are", "Pricing"].map(link => (
               <li key={link}>
-                <a href={`#${link.toLowerCase()}`} className="text-sm text-[#6b6b6b] hover:text-[#C9A84C] transition-colors">{link}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="md:col-span-2 space-y-6">
-           <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold text-[#0a0a0a]">Company</h4>
-           <ul className="space-y-4">
-            {["About Us", "Case Studies", "Our Vision", "Contact"].map(link => (
-              <li key={link}>
-                <a href="#" className="text-sm text-[#6b6b6b] hover:text-[#C9A84C] transition-colors">{link}</a>
+                <a href={`#${link.toLowerCase().replace(/ /g, "-")}`} className="text-sm text-[#6b6b6b] hover:text-[#C9A84C] transition-colors">{link}</a>
               </li>
             ))}
           </ul>
@@ -83,18 +72,28 @@ export const Footer = () => {
 
         <div className="md:col-span-4 space-y-8">
           <div className="space-y-4">
-            <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold text-[#0a0a0a]">Weekly Insights</h4>
-            <p className="text-xs text-[#6b6b6b] leading-relaxed">Join 500+ founders receiving our growth strategies.</p>
+            <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold text-[#0a0a0a]">Get in Touch</h4>
+            <p className="text-sm text-[#6b6b6b] leading-relaxed">Ready to grow your brand with clarity and confidence?</p>
           </div>
-          <div className="relative group">
-            <input 
-              type="email" 
-              placeholder="Your email address" 
-              className="w-full bg-gray-50 border border-[#e8e2d6] rounded-full py-4 px-6 text-sm focus:outline-none focus:border-[#C9A84C] transition-all placeholder:text-[#9b9b9b]"
-            />
-            <button className="absolute right-2 top-2 bottom-2 px-6 bg-[#0a0a0a] text-white rounded-full text-[10px] uppercase font-bold tracking-widest hover:bg-[#C9A84C] transition-all">
-              Join
-            </button>
+          <div className="space-y-4">
+            <a 
+              href="mailto:hello@tkmedia.com" 
+              className="flex items-center gap-4 text-[#0a0a0a] hover:text-[#C9A84C] transition-colors group"
+            >
+              <div className="w-8 h-8 rounded-full border border-[#e8e2d6] flex items-center justify-center group-hover:border-[#C9A84C]/50 transition-colors">
+                <Mail size={14} />
+              </div>
+              <span className="text-sm font-bold tracking-wider">hello@tkmedia.com</span>
+            </a>
+            <a 
+              href="https://wa.me/92XXXXXXXXX" 
+              className="flex items-center gap-4 text-[#0a0a0a] hover:text-[#C9A84C] transition-colors group"
+            >
+              <div className="w-8 h-8 rounded-full border border-[#e8e2d6] flex items-center justify-center group-hover:border-[#C9A84C]/50 transition-colors">
+                <div className="w-3.5 h-3.5 bg-green-500 rounded-full animate-pulse" />
+              </div>
+              <span className="text-sm font-bold tracking-wider">WhatsApp Us</span>
+            </a>
           </div>
         </div>
       </div>
